@@ -1,0 +1,116 @@
+{
+  "title": "Halden Coffee Roasters - subscription first screen",
+  "subtitle": "示例交付：一次咖啡订阅首屏的 PRD、真实渲染、设计 token 与采集时间",
+  "project": "dsh-handoff-pack / examples / sample-store",
+  "prd": "PRD.md",
+  "commit": "auto",
+  "tokens": [
+    "tokens.css"
+  ],
+  "evidence": [
+    {
+      "id": "render-desktop",
+      "kind": "render",
+      "title": "首屏 · 桌面 1280 x 800",
+      "file": "docs/home-desktop.png",
+      "source": "playwright 1.59 / chromium headless",
+      "command": "python scripts/shoot.py --file examples/sample-store/index.html --out examples/sample-store/docs/home-desktop.png --size 1280x800",
+      "at": "2026-11-27T13:40:02+08:00",
+      "viewport": "1280x800",
+      "note": "设备像素比 2，实际输出 2560x1600。整页 813 px，三张档位卡在 742 px 处收尾，均在本屏内。",
+      "alt": "咖啡订阅首屏桌面版：左侧三行衬线标题与产地说明，右侧 Guji Uraga 豆袋卡片与 $24 价格，下方三张订阅档位卡片。"
+    },
+    {
+      "id": "render-mobile",
+      "kind": "render",
+      "title": "首屏 · 手机 390 x 844",
+      "file": "docs/home-mobile.png",
+      "source": "playwright 1.59 / chromium headless",
+      "command": "python scripts/shoot.py --file examples/sample-store/index.html --out examples/sample-store/docs/home-mobile.png --size 390x844",
+      "at": "2026-11-27T13:42:40+08:00",
+      "viewport": "390x844",
+      "note": "设备像素比 2，实际输出 780x1688。同一份 HTML，窄屏按单列重排；页面可纵向滚动是预期行为。",
+      "alt": "同一首屏的手机版：标题与说明单列堆叠，豆袋卡片在下，未出现横向滚动。"
+    },
+    {
+      "id": "mock-wireframe",
+      "kind": "mock",
+      "title": "概念线框 · 桌面与手机布局",
+      "file": "docs/mock-wireframe.png",
+      "source": "手绘线框 HTML，经同一 playwright 截图",
+      "command": "python scripts/shoot.py --file examples/sample-store/mock-wireframe.html --out examples/sample-store/docs/mock-wireframe.png --size 1280x800",
+      "at": "2026-11-27T13:38:50+08:00",
+      "viewport": "1280x800",
+      "note": "刻意做成灰阶手绘线与占位条，并标注 3 条建造说明。它是概念稿，不是上线页面。",
+      "alt": "灰阶线框稿：桌面与手机两块画板，全部用方框、占位条与手绘抖动线条表示，右侧为编号建造说明。"
+    },
+    {
+      "id": "asset-tokens-card",
+      "kind": "asset",
+      "title": "设计 token 色卡（六色 + 字体栈）",
+      "file": "docs/tokens-card.png",
+      "source": "tokens.css 渲染",
+      "command": "python scripts/shoot.py --file examples/sample-store/tokens-card.html --out examples/sample-store/docs/tokens-card.png --size 320x180",
+      "at": "2026-11-27T13:45:19+08:00",
+      "viewport": "320x180",
+      "note": "320x180 卡片按 2 倍渲染为 640x360。色值直接取自 tokens.css 的六个 :root 变量。",
+      "alt": "六格色卡：bg #F7F4EE、surface #FFFFFF、border #DCD5C7、text #1B1915、muted #5E584C、accent #9E4127，底部标出三套字体栈。"
+    },
+    {
+      "id": "render-missing-command",
+      "kind": "render",
+      "title": "（示例）缺复现命令的截图",
+      "file": "docs/home-mobile.png",
+      "source": "playwright 1.59 / chromium headless",
+      "at": "2026-11-27T13:42:40+08:00",
+      "viewport": "390x844",
+      "note": "这条是故意留的反例：文件存在、来源和时间都在，唯独没有可重跑的 command，所以它必须被强制归入「未确认」，不能混进真实素材。",
+      "alt": "与 render-mobile 同一张手机截图，用作缺少复现命令的反例。"
+    }
+  ],
+  "fields": [
+    {
+      "label": "品牌与定位",
+      "value": "Halden Coffee Roasters（虚构烘焙商），产地直采、下单后 48 小时内烘焙发货",
+      "source": "examples/sample-store/index.html 与 PRD.md 第 1 节",
+      "at": "2026-11-27T13:40:02+08:00",
+      "confirmed": true
+    },
+    {
+      "label": "档位价格",
+      "value": "月度 $19 / 250 g，双周 $34 / 2 × 250 g，季度 $62 / 1 kg",
+      "source": "index.html 的 .tiers 区块，与 PRD.md 第 3 节一致",
+      "at": "2026-11-27T13:40:02+08:00",
+      "confirmed": true
+    },
+    {
+      "label": "主推批次",
+      "value": "Lot 03 · Guji Uraga，Sidama Ethiopia，水洗，SCA 88.5，单袋 $24 / 250 g，订阅价 $19",
+      "source": "index.html 的 .feature 卡片",
+      "at": "2026-11-27T13:40:02+08:00",
+      "confirmed": true
+    },
+    {
+      "label": "研磨与配送",
+      "value": "默认整豆，研磨按冲煮方式在下单时指定；$40 以上免运费",
+      "source": "index.html 的 .facts 区块",
+      "at": "2026-11-27T13:40:02+08:00",
+      "confirmed": true
+    },
+    {
+      "label": "响应式断点",
+      "value": "900 px 以下单列堆叠，导航收进品牌行；1280 x 800 与 390 x 844 两档均已实拍",
+      "source": "styles.css 的 @media 块 + docs 下两张渲染图",
+      "at": "2026-11-27T13:42:40+08:00",
+      "confirmed": true
+    },
+    {
+      "label": "产地合作社与农场收购价",
+      "value": "Guji Uraga 合作社，农场收购价待定",
+      "source": "",
+      "at": "",
+      "confirmed": false,
+      "note": "故意留白：价格与合作社名称尚未核实，不得当作事实写进对外材料。这条会以红标显示，并列出两条缺失原因（没有来源、没有确认时间）。"
+    }
+  ]
+}

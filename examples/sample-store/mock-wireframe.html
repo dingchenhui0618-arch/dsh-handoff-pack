@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Halden subscription first screen (concept)</title>
+<style>
+  /* Concept sketch for the subscription first screen.
+     Intentionally greyscale, hand-drawn strokes and numbered build notes: this
+     is a mock, and nothing on it should be mistaken for the shipped design. */
+
+  :root {
+    --ink: #2A2A2A;
+    --ink-soft: #6E6E6E;
+    --ink-faint: #9A9A9A;
+    --paper: #FBFBF9;
+    --grid: #ECEAE4;
+    --note: #A8331F;
+    --hand: "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive;
+    --mono: "Cascadia Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    padding: 16px 24px;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  /* hand-drawn wobble */
+  .sketch { filter: url(#rough); }
+
+  .sheet-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  .sheet-head h1 {
+    margin: 0;
+    font-family: var(--hand);
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .sheet-head h1 span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .sheet-head dl { margin: 0; display: flex; gap: 24px; }
+  .sheet-head dt {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .sheet-head dd { margin: 2px 0 0; font-size: 11px; }
+
+  /* three columns: desktop board | build notes | phone board */
+  .boards {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .board { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .board--desk { flex: 1 1 auto; }
+  .board--phone { flex: 0 0 268px; }
+
+  .board__cap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .board__cap b { color: var(--ink); letter-spacing: 0.06em; }
+  .board__cap i {
+    font-style: normal;
+    color: var(--ink-faint);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* frames */
+  .frame {
+    position: relative;
+    background: #FFFFFF;
+    border: 2px solid var(--ink);
+    box-shadow: 5px 5px 0 rgba(42, 42, 42, 0.08);
+  }
+
+  .frame--desktop { height: 548px; display: flex; flex-direction: column; }
+  .frame--mobile { height: 548px; border-radius: 12px; overflow: hidden; }
+
+  /* build notes column */
+  .notes {
+    flex: 0 0 196px;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 0 0;
+    border-left: 1px dashed var(--ink-faint);
+    padding-left: 12px;
+  }
+
+  .notes__head {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--note);
+  }
+
+  .note { display: flex; gap: 8px; align-items: flex-start; }
+
+  .note__no {
+    flex: 0 0 18px;
+    height: 18px;
+    border: 1.5px solid var(--note);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 9.5px;
+    color: var(--note);
+    font-weight: 700;
+  }
+
+  .note p { margin: 0; font-size: 11px; line-height: 1.35; color: var(--ink-soft); }
+  .note p b { color: var(--ink); font-weight: 700; }
+
+  .notes__rule {
+    margin-top: auto;
+    margin-bottom: 0;
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--ink-faint);
+    padding-top: 8px;
+  }
+
+  /* markers pinned inside the boards */
+  .pin {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--note);
+    border-radius: 50%;
+    background: #FFFFFF;
+    display: grid;
+    place-items: center;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--note);
+    z-index: 5;
+  }
+
+  /* wireframe primitives */
+  .wf-nav {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border-bottom: 1px dashed var(--ink-faint);
+    flex-shrink: 0;
+  }
+
+  .wf-logo { width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 50%; }
+  .wf-word { width: 78px; height: 8px; background: var(--ink); opacity: 0.75; }
+  .wf-links { display: flex; gap: 9px; margin-left: auto; }
+  .wf-links span { width: 42px; height: 6px; background: var(--ink-faint); }
+  .wf-pill { width: 52px; height: 19px; border: 1.5px solid var(--ink); border-radius: 999px; }
+
+  .wf-hero { display: flex; gap: 18px; padding: 16px 14px 12px; }
+
+  .wf-col {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .wf-kicker { width: 190px; height: 6px; background: var(--ink-faint); }
+
+  /* text lines (placeholder bars, no copy on purpose) */
+  .ln { height: 6px; background: var(--ink); opacity: 0.82; display: block; }
+  .ln--sub { background: var(--ink-faint); opacity: 1; height: 5px; }
+  .w40 { width: 40%; } .w55 { width: 55%; } .w70 { width: 70%; }
+  .w84 { width: 84%; } .w92 { width: 92%; } .w100 { width: 100%; }
+
+  .wf-h1 { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 2px; }
+  .wf-h1 .ln { height: 16px; opacity: 0.9; }
+
+  .wf-facts {
+    display: flex;
+    gap: 14px;
+    border-top: 1px solid var(--ink-faint);
+    padding-top: 7px;
+    margin-top: 3px;
+  }
+
+  .wf-facts div { display: flex; flex-direction: column; gap: 4px; }
+  .wf-facts i { width: 36px; height: 4px; background: var(--ink-faint); }
+  .wf-facts b { width: 52px; height: 6px; background: var(--ink); opacity: 0.7; }
+
+  .wf-note-lines { margin-top: auto; display: flex; flex-direction: column; gap: 5px; }
+  .wf-note-lines .ln { height: 4px; }
+
+  /* product card */
+  .wf-card {
+    flex: 0 0 330px;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 rgba(42, 42, 42, 0.07);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wf-media {
+    height: 186px;
+    position: relative;
+    border-bottom: 1px solid var(--ink-faint);
+    display: grid;
+    place-items: center;
+  }
+
+  .wf-media svg.cross { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .wf-bag {
+    width: 84px;
+    height: 112px;
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    position: relative;
+    background: #FFFFFF;
+    z-index: 1;
+  }
+
+  /* flat crimped seal, not a row of teeth */
+  .wf-bag::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: -5px;
+    right: -5px;
+    height: 11px;
+    border: 2px solid var(--ink);
+    background: linear-gradient(180deg, #D9D9D9 0 4px, #FFFFFF 4px 11px);
+  }
+
+  .wf-bag::after {
+    content: "";
+    position: absolute;
+    inset: 12px 10px 14px;
+    border: 1px dashed var(--ink-faint);
+  }
+
+  .wf-stamp {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--ink-soft);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 7px;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--ink-soft);
+    background: #FFFFFF;
+    z-index: 2;
+  }
+
+  .wf-body { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .wf-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .wf-price { width: 54px; height: 14px; background: var(--ink); opacity: 0.55; }
+  .wf-cta-row { display: flex; align-items: center; gap: 10px; margin-top: auto; }
+  .wf-cta {
+    width: 112px;
+    height: 30px;
+    border: 2px solid var(--ink);
+    background: repeating-linear-gradient(45deg, #EFEEE9 0 4px, transparent 4px 8px);
+  }
+  .wf-cta-note { width: 64px; height: 5px; background: var(--ink-faint); }
+
+  /* cadence row */
+  .wf-cadence { margin-top: auto; padding: 0 14px 12px; }
+  .wf-cadence-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .wf-cadence-head .ln { width: 88px; height: 8px; }
+  .wf-cadence-head .ln.wf-sub { width: 220px; height: 5px; }
+
+  .wf-tiers { display: flex; gap: 10px; }
+  .wf-tier {
+    flex: 1 1 0;
+    border: 1.5px solid var(--ink-soft);
+    padding: 8px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 118px;
+  }
+  .wf-tier--pick { border: 2px solid var(--ink); box-shadow: 3px 3px 0 rgba(42, 42, 42, 0.09); }
+  .wf-tier .btn { height: 24px; border: 1.5px solid var(--ink); margin-top: auto; }
+
+  /* phone board */
+  .wf-m-nav {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border-bottom: 1px dashed var(--ink-faint);
+  }
+  .wf-m-nav .wf-logo { width: 18px; height: 18px; }
+  .wf-m-nav .wf-word { width: 58px; height: 7px; }
+  .wf-m-nav .wf-pill { margin-left: auto; width: 38px; height: 17px; }
+  .wf-m-pad { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .wf-m-pad .wf-kicker { width: 130px; height: 5px; }
+  .wf-m-h1 .ln { height: 13px; }
+  .wf-m-media {
+    height: 124px;
+    border: 1.5px solid var(--ink-soft);
+    position: relative;
+    margin-top: 2px;
+    display: grid;
+    place-items: center;
+  }
+  .wf-m-media .wf-bag { width: 56px; height: 76px; }
+  .wf-m-media .wf-stamp { width: 36px; height: 36px; font-size: 6px; top: 6px; left: 6px; }
+  .wf-m-body { display: flex; flex-direction: column; gap: 5px; }
+  .wf-m-body .wf-price { width: 38px; height: 12px; }
+  .wf-m-cta { height: 26px; border: 2px solid var(--ink); margin-top: 3px; }
+  .wf-cut {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-top: 2px dashed var(--note);
+    color: var(--note);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1px 8px;
+    background: rgba(255, 255, 255, 0.94);
+    z-index: 4;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+    border-top: 1px solid var(--ink-faint);
+    padding-top: 6px;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+  }
+
+  .legend span { display: flex; align-items: center; gap: 7px; }
+  .legend .box { width: 15px; height: 11px; border: 1.5px solid var(--ink); }
+  .legend .box--dash { border-style: dashed; border-color: var(--ink-soft); }
+  .legend .box--fill {
+    background: repeating-linear-gradient(45deg, #EFEEE9 0 3px, transparent 3px 6px);
+  }
+  .legend b {
+    margin-left: auto;
+    font-weight: 400;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-size: 9.5px;
+    color: var(--ink-faint);
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="noise"></feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+  </filter>
+</svg>
+
+<header class="sheet-head">
+  <h1 class="sketch">Halden — subscription first screen<span>Wireframe / concept · not the shipped design</span></h1>
+  <dl class="sketch">
+    <div><dt>Drawn</dt><dd>2026-11-24</dd></div>
+    <div><dt>Revision</dt><dd>WF-02</dd></div>
+    <div><dt>Sheet</dt><dd>1280 x 800</dd></div>
+  </dl>
+</header>
+
+<section class="boards">
+
+  <div class="board board--desk">
+    <p class="board__cap"><b>Desktop</b> <i>1280 x 800 · first screen, tier cards above the fold</i></p>
+
+    <div class="frame frame--desktop sketch">
+      <span class="pin" style="top:96px;right:-9px">1</span>
+      <span class="pin" style="top:200px;right:-9px">2</span>
+      <span class="pin" style="bottom:150px;right:-9px">3</span>
+
+      <div class="wf-nav">
+        <span class="wf-logo"></span>
+        <span class="wf-word"></span>
+        <span class="wf-links"><span></span><span></span><span></span><span></span></span>
+        <span class="wf-pill"></span>
+      </div>
+
+      <div class="wf-hero">
+        <div class="wf-col">
+          <span class="wf-kicker"></span>
+          <div class="wf-h1">
+            <span class="ln w84"></span>
+            <span class="ln w70"></span>
+            <span class="ln w55"></span>
+          </div>
+          <span class="ln ln--sub w100"></span>
+          <span class="ln ln--sub w92"></span>
+          <span class="ln ln--sub w70"></span>
+
+          <div class="wf-facts">
+            <div><i></i><b></b></div>
+            <div><i></i><b></b></div>
+            <div><i></i><b></b></div>
+          </div>
+
+          <div class="wf-note-lines">
+            <span class="ln ln--sub w92"></span>
+            <span class="ln ln--sub w70"></span>
+          </div>
+        </div>
+
+        <div class="wf-card">
+          <div class="wf-media">
+            <svg class="cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="4" y1="6" x2="96" y2="94" stroke="#9A9A9A" stroke-width="0.6" stroke-dasharray="3 3"></line>
+              <line x1="96" y1="6" x2="4" y2="94" stroke="#9A9A9A" stroke-width="0.6" stroke-dasharray="3 3"></line>
+            </svg>
+            <span class="wf-stamp">roasted<br>to order</span>
+            <div class="wf-bag"></div>
+          </div>
+          <div class="wf-body">
+            <span class="ln ln--sub w40"></span>
+            <div class="wf-row">
+              <span class="ln w55" style="height:11px"></span>
+              <span class="wf-price"></span>
+            </div>
+            <span class="ln ln--sub w84"></span>
+            <div class="wf-cta-row">
+              <span class="wf-cta"></span>
+              <span class="wf-cta-note"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wf-cadence">
+        <div class="wf-cadence-head">
+          <span class="ln"></span>
+          <span class="ln ln--sub wf-sub"></span>
+        </div>
+        <div class="wf-tiers">
+          <div class="wf-tier">
+            <span class="ln ln--sub w55"></span>
+            <span class="wf-price"></span>
+            <span class="ln ln--sub w70"></span>
+            <span class="btn"></span>
+          </div>
+          <div class="wf-tier wf-tier--pick">
+            <span class="ln ln--sub w70"></span>
+            <span class="wf-price"></span>
+            <span class="ln ln--sub w70"></span>
+            <span class="btn"></span>
+          </div>
+          <div class="wf-tier">
+            <span class="ln ln--sub w55"></span>
+            <span class="wf-price"></span>
+            <span class="ln ln--sub w70"></span>
+            <span class="btn"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <p class="notes__head">Build notes</p>
+
+    <div class="note">
+      <span class="note__no">1</span>
+      <p><b>Headline</b> three lines, 40 px, hangs left of the card. Do not centre it.</p>
+    </div>
+    <div class="note">
+      <span class="note__no">2</span>
+      <p><b>Featured lot card</b> bag art sits on the tinted mat; price aligns to the title baseline.</p>
+    </div>
+    <div class="note">
+      <span class="note__no">3</span>
+      <p><b>Cadences</b> three equal cards, middle is the default. All three above the 800 px fold.</p>
+    </div>
+
+    <p class="notes__rule">Bars are placeholder text, never final copy. The finished screen carries the real lot name, price and tasting notes.</p>
+  </aside>
+
+  <div class="board board--phone">
+    <p class="board__cap"><b>Phone</b> <i>390 x 844 · stacked</i></p>
+
+    <div class="frame frame--mobile sketch">
+      <div class="wf-m-nav">
+        <span class="wf-logo"></span>
+        <span class="wf-word"></span>
+        <span class="wf-pill"></span>
+      </div>
+      <div class="wf-m-pad">
+        <span class="wf-kicker"></span>
+        <div class="wf-m-h1">
+          <span class="ln w92"></span>
+          <span class="ln w84"></span>
+          <span class="ln w70"></span>
+        </div>
+        <span class="ln ln--sub w100"></span>
+        <span class="ln ln--sub w100"></span>
+        <span class="ln ln--sub w92"></span>
+        <div class="wf-facts">
+          <div><i></i><b></b></div>
+          <div><i></i><b></b></div>
+        </div>
+        <div class="wf-m-media">
+          <span class="wf-stamp">roasted<br>to order</span>
+          <div class="wf-bag"></div>
+        </div>
+        <div class="wf-m-body">
+          <span class="ln ln--sub w55"></span>
+          <div class="wf-row">
+            <span class="ln w55" style="height:10px"></span>
+            <span class="wf-price"></span>
+          </div>
+          <span class="ln ln--sub w92"></span>
+          <span class="wf-m-cta"></span>
+        </div>
+      </div>
+      <p class="wf-cut">fold · 844</p>
+    </div>
+  </div>
+
+</section>
+
+<footer class="legend sketch">
+  <span><i class="box"></i>element boundary</span>
+  <span><i class="box box--dash"></i>content placeholder</span>
+  <span><i class="box box--fill"></i>primary action</span>
+  <b>WF-02 · numbers in red are notes to the builder</b>
+</footer>
+
+</body>
+</html>

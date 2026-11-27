@@ -1,0 +1,18 @@
+node_modules/
+*.log
+
+# CLI 与示例工程的生成产物
+out/
+examples/*/out/
+
+# 本机临时探针（不入库）
+.tmp/
+
+# 本机凭据一律不入库
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx

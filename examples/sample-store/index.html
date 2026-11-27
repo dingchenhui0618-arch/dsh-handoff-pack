@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription — Halden Coffee Roasters</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="brand" href="index.html" aria-label="Halden Coffee Roasters, home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 9h11v5a5.5 5.5 0 0 1-5.5 5.5h0A5.5 5.5 0 0 1 5 14V9Z"></path>
+          <path d="M16 10.5h1.75a2.25 2.25 0 0 1 0 4.5H16"></path>
+          <path d="M8 4.5c0 1 .75 1.5.75 2.5S8 8.5 8 8.5M11.5 4.5c0 1 .75 1.5.75 2.5s-.75 1.5-.75 1.5"></path>
+        </svg>
+      </span>
+      <span class="brand__name">Halden<em>Coffee Roasters</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__link is-current" href="index.html" aria-current="page">Subscriptions</a>
+      <a class="nav__link" href="#origins">Origins</a>
+      <a class="nav__link" href="#notes">Roast notes</a>
+      <a class="nav__link" href="#gift">Gift</a>
+    </nav>
+
+    <a class="basket" href="#bag">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5.5 8h13l-1 11.5h-11L5.5 8Z"></path>
+        <path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path>
+      </svg>
+      <span>Basket</span>
+      <span class="basket__count" aria-label="0 items">0</span>
+    </a>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero" id="origins">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Subscription &middot; small-batch, shipped 48 h after roast</p>
+
+      <h1 class="headline">Coffee that<br>remembers<br>where it grew.</h1>
+
+      <p class="lede">Three lots a season, chosen at origin and roasted on the Tuesday you ask for. Every bag is stamped with its roast date, its farm gate price and the cupping score we paid for.</p>
+
+      <div class="facts">
+        <div class="facts__item">
+          <span class="facts__label">Roast days</span>
+          <span class="facts__value">Tue / Fri</span>
+        </div>
+        <div class="facts__item">
+          <span class="facts__label">Grind</span>
+          <span class="facts__value">Whole bean default</span>
+        </div>
+        <div class="facts__item">
+          <span class="facts__label">Shipping</span>
+          <span class="facts__value">Free over $40</span>
+        </div>
+      </div>
+
+      <p class="caption">Roastery in Bergen, Norway. Lots bought direct from the washing station, farm gate price published on every bag.</p>
+    </div>
+
+    <article class="feature" id="bag" aria-labelledby="feature-title">
+      <div class="feature__media">
+        <span class="stamp">Roasted<br>to order</span>
+        <svg class="bag" viewBox="0 0 240 304" role="img" aria-labelledby="bag-title">
+          <title id="bag-title">A 250 g kraft coffee bag with the Guji Uraga lot label</title>
+          <!-- body -->
+          <path d="M42 100h156v195c0 5-4 9-9 9H51c-5 0-9-4-9-9V100Z" fill="#E0CBA4"></path>
+          <!-- side fold -->
+          <rect x="184" y="100" width="14" height="204" fill="#1B1915" fill-opacity="0.07"></rect>
+          <!-- tin-tie seal -->
+          <path d="M62 56h116v9H62z" fill="#241F19"></path>
+          <path d="M62 65h116v8H62z" fill="#3A322A"></path>
+          <path d="M70 73h100v25H70z" fill="#2B251F"></path>
+          <line x1="70" y1="73" x2="170" y2="73" stroke="#F5EDE0" stroke-opacity="0.22"></line>
+          <rect x="44" y="63" width="22" height="6" rx="3" fill="#241F19"></rect>
+          <rect x="174" y="63" width="22" height="6" rx="3" fill="#241F19"></rect>
+          <path d="M42 100h156" stroke="#1B1915" stroke-opacity="0.22" stroke-width="2"></path>
+          <!-- label -->
+          <rect x="58" y="122" width="124" height="162" fill="#FFFFFF" fill-opacity="0.74"></rect>
+          <g font-family="Georgia, serif" fill="#1B1915">
+            <text x="120" y="150" text-anchor="middle" font-size="9" letter-spacing="2">HALDEN</text>
+            <text x="120" y="180" text-anchor="middle" font-size="18" font-style="italic">Guji Uraga</text>
+            <text x="120" y="199" text-anchor="middle" font-size="7.5" letter-spacing="1.1" fill="#5E584C">ETHIOPIA &middot; WASHED</text>
+          </g>
+          <line x1="72" y1="216" x2="168" y2="216" stroke="#9E4127" stroke-width="1.5"></line>
+          <g font-family="Segoe UI, sans-serif" fill="#5E584C" font-size="7.5" letter-spacing="0.3">
+            <text x="72" y="234">ROASTED TUE</text>
+            <text x="72" y="248">LOT 03 &middot; NET 250 G</text>
+            <text x="168" y="234" text-anchor="end">SCA 88.5</text>
+          </g>
+          <!-- degassing valve -->
+          <circle cx="120" cy="292" r="5" fill="#1B1915" fill-opacity="0.16"></circle>
+        </svg>
+      </div>
+
+      <div class="feature__body">
+        <p class="feature__lot">Lot 03 &middot; Sidama, Ethiopia</p>
+        <div class="feature__row">
+          <h2 class="feature__title" id="feature-title">Guji Uraga</h2>
+          <p class="feature__price"><span class="price">$24</span><span class="feature__unit">250 g</span></p>
+        </div>
+        <p class="feature__notes"><span class="notes__lead">jasmine</span> &middot; white peach &middot; brown sugar &middot; 88.5 SCA</p>
+        <div class="feature__foot">
+          <a class="button button--primary" href="#tiers">Start with this lot</a>
+          <p class="feature__save">$19 on subscription</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="tiers" id="tiers" aria-labelledby="tiers-title">
+    <div class="tiers__head">
+      <h2 class="tiers__title" id="tiers-title">Choose a cadence</h2>
+      <p class="tiers__note">Same roast, three bag sizes. Pause or skip any delivery up to 48 h before roast day.</p>
+    </div>
+
+    <ul class="tiers__grid">
+      <li class="tier">
+        <p class="tier__cadence">Monthly &middot; one bag</p>
+        <p class="tier__price"><span class="price">$19</span><span class="tier__unit">/ 250 g</span></p>
+        <p class="tier__detail">One 250 g lot each month, whole bean.</p>
+        <a class="button button--ghost" href="#tiers">Choose monthly</a>
+      </li>
+
+      <li class="tier tier--featured">
+        <p class="tier__cadence">Fortnightly &middot; two bags <span class="tag">Most chosen</span></p>
+        <p class="tier__price"><span class="price">$34</span><span class="tier__unit">/ 2 &times; 250 g</span></p>
+        <p class="tier__detail">Two lots, one side-by-side cupping card.</p>
+        <a class="button button--primary" href="#tiers">Choose fortnightly</a>
+      </li>
+
+      <li class="tier">
+        <p class="tier__cadence">Seasonal &middot; 1 kg</p>
+        <p class="tier__price"><span class="price">$62</span><span class="tier__unit">/ 4 &times; 250 g</span></p>
+        <p class="tier__detail">Four bags, one delivery, one spare sealed.</p>
+        <a class="button button--ghost" href="#tiers">Choose seasonal</a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="strip" id="notes">
+  <div class="strip__inner">
+    <p class="strip__line">Halden Coffee Roasters &middot; Bergen 5003 &middot; roast Tue / Fri &middot; ships in 48 h</p>
+    <p class="strip__meta">Prices include VAT for EU orders. Farm gate figures published per lot.</p>
+  </div>
+</footer>
+
+</body>
+</html>

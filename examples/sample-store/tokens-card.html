@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halden — token card</title>
+<style>
+  /* 320 x 180 asset card: the six base colours as shipped in tokens.css,
+     plus the type stack. This is evidence that the palette exists, not a logo. */
+
+  :root {
+    --color-bg: #F7F4EE;
+    --color-surface: #FFFFFF;
+    --color-border: #DCD5C7;
+    --color-text: #1B1915;
+    --color-muted: #5E584C;
+    --color-accent: #9E4127;
+    --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --font-text: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: "Cascadia Mono", Consolas, "SF Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; height: 100%; }
+
+  body {
+    width: 320px;
+    height: 180px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-text);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  header span {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .chip {
+    flex: 1;
+    min-height: 22px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+  }
+
+  .name {
+    font-family: var(--font-mono);
+    font-size: 7.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .hex { font-family: var(--font-mono); font-size: 8.5px; }
+
+  footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 7.5px;
+    letter-spacing: 0.05em;
+    color: var(--color-muted);
+    border-top: 1px solid var(--color-border);
+    padding-top: 4px;
+    flex-shrink: 0;
+  }
+
+  footer b { font-weight: 400; color: var(--color-accent); }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Halden</h1>
+    <span>tokens.css · 6</span>
+  </header>
+
+  <div class="grid">
+    <div class="swatch"><div class="chip" style="background:var(--color-bg)"></div><span class="name">bg</span><span class="hex">#F7F4EE</span></div>
+    <div class="swatch"><div class="chip" style="background:var(--color-surface)"></div><span class="name">surface</span><span class="hex">#FFFFFF</span></div>
+    <div class="swatch"><div class="chip" style="background:var(--color-border)"></div><span class="name">border</span><span class="hex">#DCD5C7</span></div>
+    <div class="swatch"><div class="chip" style="background:var(--color-text)"></div><span class="name">text</span><span class="hex">#1B1915</span></div>
+    <div class="swatch"><div class="chip" style="background:var(--color-muted)"></div><span class="name">muted</span><span class="hex">#5E584C</span></div>
+    <div class="swatch"><div class="chip" style="background:var(--color-accent)"></div><span class="name">accent</span><span class="hex">#9E4127</span></div>
+  </div>
+
+  <footer>
+    <span>Georgia / Segoe UI / Cascadia Mono</span>
+    <b>rendered asset</b>
+  </footer>
+</body>
+</html>
