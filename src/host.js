@@ -99,8 +99,13 @@ function segmentsOf(url) {
 function safeName(value) {
   const text = String(value || '')
   if (text.length === 0) return undefined
-  if (text !== basename(text)) return undefined
+  // Both separators are refused on every platform. On Linux a backslash is a
+  // legal filename character, but a run id accepted here can be served on a
+  // Windows host, where the same string would become a directory separator.
+  if (text.indexOf('/') >= 0 || text.indexOf('\\') >= 0) return undefined
+  if (text === '.' || text === '..') return undefined
   if (text.indexOf('..') >= 0) return undefined
+  if (text !== basename(text)) return undefined
   return text
 }
 
