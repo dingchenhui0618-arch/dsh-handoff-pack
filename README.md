@@ -51,6 +51,8 @@ dsh plugin --profile <你的 profile> add github:dingchenhui0618-arch/dsh-handof
 
 装好后重启 DSH，对话视图里出现「交接页」Tab，agent 多一个 `handoff_pack` 工具。
 
+> **一个实测出来的宿主限制**：这个插件向宿主声明了 `webServer` 与 `tools` 两个依赖，而 DSH 的加载器**只认数组形式的 `inject`**（`{ required, optional }` 会被它当成两个服务名，插件停在 "waiting for services: required, optional"），而且用 `ctx.get('webServer')` 软取在这个宿主里拿不到路由服务——实测面板会静默 404。所以纯 headless profile（没有 web 运行时）里这个插件不会激活。取舍写在这里，不藏在代码注释里。
+
 ## 写一份 `handoff.json`
 
 放在项目根目录（或用工具的 `manifest` 参数指到别处）：
@@ -139,13 +141,17 @@ node scripts/handoff.mjs --dir examples/sample-store --out out/handoff.html
 
 ![交接页：页头与证据计数](docs/handoff-top.png)
 
-页头给项目、生成时间、提交（短 hash + subject，脏工作区会标红）、生成器版本；四格计数一眼看出这次交付里有多少真实素材、多少 Mock、多少未确认。
+页头给项目、生成时间、提交（短 hash + subject；脏工作区或「manifest 指定」的 hash 都会标注，后者写明**未核验**）、生成器版本；四格计数一眼看出这次交付里有多少真实素材、多少 Mock、多少未确认字段。
 
-![交接页：真实渲染与 Mock 分块](docs/handoff-blocks.png)
+![交接页：真实素材块，每张卡带来源、时间、实测与复现命令](docs/handoff-real.png)
 
-真实素材是白卡；Mock 是沙色整块 + 虚线卡 + MOCK 标记 + 一句「不代表真实产品」——两者之间有一道明确的墙，不会并排混读。每张卡给出：来源、采集时间、文件、实测尺寸与字节数、sha256 前 16 位、视口，以及（真实渲染的）复现命令。
+真实素材是白卡。每张卡给出：来源、采集时间、文件、实测像素尺寸与字节数、sha256 前 16 位、视口，以及（真实渲染的）复现命令。
 
-![交接页：未确认红标与交付字段](docs/handoff-unconfirmed.png)
+![交接页：Mock 独立成块，带 MOCK 标记与警示](docs/handoff-mock.png)
+
+Mock 是沙色整块 + 虚线卡 + MOCK 标记 + 一句「不代表真实产品」——两者之间有一道明确的墙，不会并排混读。
+
+![交接页：未确认红边块与交付字段红标](docs/handoff-unconfirmed.png)
 
 未确认块带红左边线；字段表里未确认的行整行红底，并把「作者未标记为已确认 / 没有来源 / 没有可解析的确认时间」逐条写出来。
 
@@ -173,7 +179,7 @@ node scripts/handoff.mjs --dir examples/sample-store --out out/handoff.html
 
 ```sh
 node scripts/build.mjs   # 零依赖构建（不需要打包器），产出 lib/
-node --test              # ### 个测试
+node --test              # 66 个测试
 ```
 
 `lib/` 是构建产物，改 `src/` 后必须重新 build；CI 会检查 `lib/` 与 `src/` 是否一致。
@@ -193,7 +199,19 @@ node scripts/handoff.mjs --dir examples/sample-store
 
 ## 本仓库自身状态（诚实披露）
 
-见下方「已验证 / 未验证」一节（在 `docs/` 截图生成后由作者补全）。
+**已验证**（本机 2026-11-27 实测）：
+
+- `node --test` **66 / 66 通过**（`model` / `tokens` / `render` / `pipeline` / `host` 五组）。
+- `node scripts/build.mjs` 退出 0；构建里有一条探针，渲染结果一旦出现 `<script>` / `<link>` / `@import` 就直接让 build 失败。
+- 示例交付用 CLI 真跑：**真实 3 · Mock / 原型 1 · 未确认 1 · 字段 1/6**，页面 5 张图全部 `data:` 内联，零外链。
+- **在真实 DSH 宿主里加载过**：装进一个隔离的临时 profile（独立 `$DSH_HOME`，**没有碰**用户正在用的 desktop profile），宿主把 `handoff_pack` 工具与 `/dsh-handoff-pack` 路由都挂上了；`GET /state` 返回 200，`POST /generate` 返回 200（`{"real":3,"mock":1,"unconfirmed":1,"inlineBytes":1019426}`），`GET /view/<id>` 返回页面、标题正确、5 张图均为 `data:` URI。
+- 上面 `docs/handoff-*.png` 是**真实渲染截图**：CLI 生成页面后用 chromium 以 1280 宽、DPR 2 整页渲染再按区块裁切。
+
+**未验证**（写出来而不是糊过去）：
+
+- **面板在真实浏览器里的样子没截到。** 隔离 profile 里没有模型凭据，空会话不渲染 `conversation.view` 的标签栏，所以点不到「交接页」Tab。面板的渲染逻辑用假 React 跑过（空状态文案、四项计数、点击只 POST `{"dir"}`、卸载后 style 与 slot 都撤回），host 半区则如上在真实宿主里跑通。真机面板截图要等一个已登录、有模型的 profile。
+- 没在 Linux / macOS 上跑过。CI 配了 ubuntu + windows × node 22/24，**首次推送后以 CI 结果为准**。
+- 页面里的提交 hash 是生成那一刻的 HEAD（截图是快照）；仓库后续提交不会回写进已生成的页面。
 
 ## 参考与差异
 

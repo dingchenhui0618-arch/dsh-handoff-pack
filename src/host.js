@@ -24,12 +24,17 @@ import { MAX_INLINE_BYTES, MAX_TOTAL_INLINE_BYTES } from './model.js'
 import { runHandoff } from './pipeline.js'
 
 export const name = 'dsh-handoff-pack'
-// `tools` is the only hard dependency. `webServer` is reached for softly below:
-// declaring it here would make cordis wait for a service that a headless profile
-// never provides, and the tool — the whole point of the plugin — would never
-// mount. The panel is the disposable half; it must not be able to take the
-// engine down with it.
-export const inject = ['tools']
+// Both are hard dependencies, and that is a measured decision, not a guess:
+//   * `{ required, optional }` is not understood by this host's loader — it reads
+//     the object's keys as service names and parks the plugin on "waiting for
+//     services: required, optional".
+//   * reaching for the web server with `ctx.get('webServer')` alone never
+//     resolved it here, so the route silently never registered and the panel
+//     404'd while the tool worked.
+// Consequence, stated in the README: a profile with no web runtime does not
+// activate this plugin at all. The optional-service form would be nicer; it is
+// not available in this host.
+export const inject = ['webServer', 'tools']
 
 export const ROUTE = '/dsh-handoff-pack'
 const MAX_HISTORY = 20
@@ -282,7 +287,9 @@ export function apply(ctx, config) {
       // Read, never inject: a headless profile has no web server, and waiting for
       // one would keep the tool from mounting at all. No service means no panel,
       // which is a complete plugin rather than a broken one.
-      const webServer = typeof ctx.get === 'function' ? ctx.get('webServer') : ctx.webServer
+      const webServer = ctx.webServer !== undefined && ctx.webServer !== null
+        ? ctx.webServer
+        : typeof ctx.get === 'function' ? ctx.get('webServer') : undefined
       if (webServer === undefined || webServer === null || typeof webServer.register !== 'function') {
         return function () {}
       }

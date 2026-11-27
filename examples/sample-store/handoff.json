@@ -1,7 +1,7 @@
 {
   "title": "Halden Coffee Roasters - subscription first screen",
   "subtitle": "示例交付：一次咖啡订阅首屏的 PRD、真实渲染、设计 token 与采集时间",
-  "project": "dsh-handoff-pack / examples / sample-store",
+  "project": "sample-store",
   "prd": "PRD.md",
   "commit": "auto",
   "tokens": [

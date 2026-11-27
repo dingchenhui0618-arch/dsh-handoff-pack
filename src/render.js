@@ -306,6 +306,13 @@ function badge(entry) {
   return '<span class="badge badge--unconfirmed">未确认</span>'
 }
 
+// ISO instants carry milliseconds on generatedAt; on the page they are noise.
+// Evidence timestamps keep their own declared offset untouched.
+function shortInstant(value) {
+  if (!hasText(value)) return '—'
+  return value.replace(/\.\d+(?=Z$|[+-]\d{2}:?\d{2}$)/, '')
+}
+
 function altText(entry) {
   if (hasText(entry.alt)) return entry.alt
   const suffix = entry.bucket === 'mock' ? '（模拟素材，不代表真实产品）' : '（交接素材）'
@@ -434,7 +441,7 @@ function masthead(pack) {
 
   const cells = [
     { label: '项目', value: esc(pack.project && pack.project.name ? pack.project.name : '—') },
-    { label: '生成时间', value: '<span class="mono">' + esc(pack.generatedAt || '—') + '</span>' },
+    { label: '生成时间', value: '<span class="mono">' + esc(shortInstant(pack.generatedAt)) + '</span>' },
     { label: '生成器', value: '<span class="mono">' + esc(pack.generator ? pack.generator.name + ' ' + pack.generator.version : '—') + '</span>' },
     { label: '提交', value: commitCell, className: 'mast__commit' },
   ]
@@ -547,7 +554,7 @@ export function renderPack(pack) {
   parts.push([
     '<footer class="foot">',
     '<span>零外链：无脚本、无外链样式、无网络字体；图片以 data: URI 内联，可离线打开。</span>',
-    '<span>生成于 ' + esc(value.generatedAt || '—') + '</span>',
+    '<span>生成于 ' + esc(shortInstant(value.generatedAt)) + '</span>',
     '</footer>',
   ].join(''))
 

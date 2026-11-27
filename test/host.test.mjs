@@ -175,11 +175,13 @@ function cleanup(...dirs) {
 
 // --- declarations -----------------------------------------------------------
 
-test('插件只把 tools 当硬依赖，webServer 是软依赖', () => {
+test('插件向宿主声明 webServer 与 tools 两个依赖', () => {
   assert.equal(name, 'dsh-handoff-pack')
-  // Declaring webServer here would make cordis hold the whole plugin back on a
-  // headless host — including the tool, which needs no web server at all.
-  assert.deepEqual(inject, ['tools'])
+  // The loader in this host only understands the array form: the
+  // `{ required, optional }` shape is read as two service names and parks the
+  // plugin. So both services are declared, which is also what lets `ctx.webServer`
+  // resolve — `ctx.get('webServer')` alone did not.
+  assert.deepEqual(inject, ['webServer', 'tools'])
 })
 
 test('工具声明了 schema、输出渲染与只读呈现', () => {
